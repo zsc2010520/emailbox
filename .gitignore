@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.env*
+*.dmg
+*.exe
+*.sha256
+*.p12
+*.p8
+*.key
+.DS_Store
+dist/
+build/
+runtime/
+pywin.tar.gz
+remove.nsh
+/setup.nsi
