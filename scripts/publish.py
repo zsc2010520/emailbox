@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+from bump import FILES, next_version, version
+
 
 def git(*args, data=None, env=None):
     return subprocess.run(["git", *args], input=data, env=env, stdout=subprocess.PIPE,
@@ -50,6 +52,15 @@ def main():
     if old and git("rev-parse", old + "^{tree}") == tree:
         print("Already published")
         return
+    current = version(git("show", f"{head}:{FILES[0]}"))
+    if old:
+        source = git("log", "-1", "--format=%s", old).removeprefix("Emailbox installers from ")
+        previous = version(git("show", f"{source}:{FILES[0]}"))
+        if current != next_version(previous):
+            parser.error(f"Expected {next_version(previous)}, got {current}. Run scripts/bump.py before building.")
+    if (args.windows.name != f"Emailbox-Setup-{current}-x64.exe" or
+            args.macos.name not in {f"Emailbox-{current}-macOS-arm64-{kind}.dmg" for kind in ("local", "signed")}):
+        parser.error(f"Use versioned build outputs for {current}")
     commit = git("commit-tree", tree, "-m", f"Emailbox installers from {head}")
     git("push", "--no-follow-tags", f"--force-with-lease={ref}:{old}", "origin", f"{commit}:{ref}")
     print(commit)

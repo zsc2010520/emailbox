@@ -2,12 +2,12 @@
 
 ## 准备
 
-在仓库根目录使用 Python 3.13 创建虚拟环境，安装 requirements.txt，执行 `python -m unittest -v`。模拟测试不使用真实邮箱。同步更新 README、windows/setup.nsi、windows/emailbox_settings.py 和 macos/package.sh 中的版本号，并递增 CFBundleVersion。保留现有钥匙串服务名以便升级。
+在仓库根目录使用 Python 3.13 创建虚拟环境，安装 requirements.txt，执行 `python -m unittest -v`。模拟测试不使用真实邮箱。所有发布均为正式版。每次发布新安装包前运行一次 `python scripts/bump.py`，自动将末位版本号加一，同步两个平台、文档和 Mac 构建号。仅调整文档时无需重新发包。保留现有钥匙串服务名以便升级。
 
 ## 构建
 
 - Windows x64 使用 Python 3.13、uv 和 NSIS 3。在空目录执行 `python <仓库绝对路径>/windows/build.py`。检查生成的 EXE，并在干净的 Windows 环境验证安装、MCP 启动和卸载。
-- Apple Silicon 请按 [macOS 说明](../macos/README.md) 构建并验证 DMG。正式分发时先完成 Developer ID 签名和公证。README 应明确说明实际签名状态。
+- Apple Silicon 请按 [macOS 说明](../macos/README.md) 构建并验证 DMG。签名和公证步骤见 Mac 构建说明。README 应明确说明实际签名状态。
 
 ## 替换下载包
 

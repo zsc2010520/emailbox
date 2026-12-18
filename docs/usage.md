@@ -1,8 +1,8 @@
 # Windows 安装与源码配置
 
-当前为未签名试用版。仅使用可信来源且已核对 SHA-256 的文件。按公司安全策略安装，勿关闭系统防护。
+Windows 安装包尚未进行代码签名。仅使用可信来源且已核对 SHA-256 的文件。按公司安全策略安装，勿关闭系统防护。
 
-1. 退出正在运行的 Emailbox 和 Codex。双击 `Emailbox-Setup-0.2.0-x64.exe`，安装至当前用户的 `%LOCALAPPDATA%\SupAnchor\Emailbox`，无需单独安装 Python 或 Git。
+1. 退出正在运行的 Emailbox 和 Codex。双击 `Emailbox-Setup-x64.exe`，安装至当前用户的 `%LOCALAPPDATA%\SupAnchor\Emailbox`，无需单独安装 Python 或 Git。
 2. 安装完成后打开「Emailbox」。输入邮箱地址和客户端专用密码。需要批量发件时勾选「允许单发和批量发送」，删除权限单独勾选。点击「验证并保存」。不会发送测试邮件。
 3. 验证成功后，程序将凭据写入本机 Windows 凭据管理器，并向 CODEX_HOME 或用户目录下的 .codex/config.toml 添加 emailbox。已有同名手动配置时会停止，请先备份并核对旧配置。
 4. 重新打开 Codex，新建聊天并输入「用 emailbox 列出最近 3 封邮件，只看标题」。发件先预览，确认后再执行。只有 Codex 可能显示工具审批，没有额外发信窗口。
