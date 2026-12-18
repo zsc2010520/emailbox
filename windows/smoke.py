@@ -24,5 +24,5 @@ assert emailbox.account() == ("test@example.org", "FAKE", True, True, emailbox.o
 config = tomllib.loads(settings.CONFIG.read_text(encoding="utf-8"))["mcp_servers"]["emailbox"]
 tools_for = runpy.run_path(str(Path(__file__).with_name("handshake.py")))["tools_for"]
 assert tools_for([config["command"], *config["args"]]) == {
-    "read_email", "list_emails", "prepare_send", "prepare_delete", "confirm_action"}
+    "read_email", "list_emails", "list_attachments", "download_attachments", "prepare_send", "prepare_delete", "confirm_action"}
 print("GUI, credential roundtrip, config, MCP handshake and EOF passed")

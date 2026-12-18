@@ -25,7 +25,7 @@ for path in app.rglob("*"):
 for arch in ["arm64"]:
     prefix = ["arch", "-" + arch]
     command = prefix + [str(exe)]
-    assert tools_for(command + ["--diagnose"]) == {"list_emails", "read_email"}
+    assert tools_for(command + ["--diagnose"]) == {"list_emails", "list_attachments", "download_attachments", "read_email"}
     msg = dict(op="save",user="invalid",password="DUMMY",send=False,delete=False,cfg={})
     result = sp.check_output(command + ["--settings"], input=json.dumps(msg).encode())
     assert "error" in json.loads(result) and b"DUMMY" not in result

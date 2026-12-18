@@ -28,7 +28,7 @@ for directory in (runtime / "Scripts", runtime / "include", runtime / "libs", si
 subprocess.run(["uv", "pip", "install", "--target", str(site), "--python-platform",
                 "x86_64-pc-windows-msvc", "--python-version", "3.13", "--only-binary", ":all:",
                 "--no-deps", "-r", str(HERE / "requirements-win.txt")], check=True)
-for source in (HERE.parent / "emailbox.py", HERE / "emailbox_settings.py"):
+for source in (HERE.parent / "emailbox.py", HERE.parent / "emailbox_attachments.py", HERE / "emailbox_settings.py"):
     shutil.copyfile(source, site / source.name)
 Path("setup.nsi").write_text((HERE / "setup.nsi").read_text(encoding="utf-8"), encoding="utf-8-sig")
 with open("remove.nsh", "w", encoding="utf-8-sig") as out:

@@ -1,4 +1,4 @@
-# Emailbox 0.1.2 for Mac
+# Emailbox 0.2.0 for Mac
 
 支持 Apple Silicon，目标系统为 macOS 13 及以上。安装包自带运行环境，无需安装 Python 或 Codex CLI。
 
@@ -22,7 +22,7 @@ python3.13 -m venv "$D/arm"
 "$D/arm/bin/python" -m unittest -v
 bash macos/runtime.sh "$D"
 bash macos/package.sh "$D"
-bash macos/verify.sh "$D/Emailbox-0.1.2-macOS-arm64-local.dmg"
+bash macos/verify.sh "$D/Emailbox-0.2.0-macOS-arm64-local.dmg"
 ```
 
 ## 外部分发
@@ -32,7 +32,7 @@ bash macos/verify.sh "$D/Emailbox-0.1.2-macOS-arm64-local.dmg"
 ```sh
 SIGN_ID="${SIGN_ID:?set Developer ID first}" bash macos/package.sh "$D"
 cd "$D"
-FILE=Emailbox-0.1.2-macOS-arm64-signed.dmg
+FILE=Emailbox-0.2.0-macOS-arm64-signed.dmg
 xcrun notarytool submit "$FILE" --keychain-profile Emailbox --wait
 xcrun stapler staple "$FILE"
 xcrun stapler validate "$FILE"

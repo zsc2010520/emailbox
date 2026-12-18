@@ -86,7 +86,7 @@ class Tests(unittest.TestCase):
         for enabled in [True, False]:
             code = f"import emailbox as m; m.account=lambda: ('a','b',{enabled},{enabled},m.options(dict(images={enabled}))); m.serve()"
             tools = tools_for([sys.executable, "-c", code])
-            expected = {"read_email", "list_emails"}
+            expected = {"read_email", "list_emails", "list_attachments", "download_attachments"}
             if enabled:
                 expected.update({"load_remote_images", "prepare_send", "prepare_delete", "confirm_action"})
             self.assertEqual(tools, expected)

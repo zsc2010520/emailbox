@@ -2,7 +2,7 @@
 
 当前为未签名试用版。仅使用可信来源且已核对 SHA-256 的文件。按公司安全策略安装，勿关闭系统防护。
 
-1. 退出正在运行的 Emailbox 和 Codex。双击 `Emailbox-Setup-0.1.2-x64.exe`，安装至当前用户的 `%LOCALAPPDATA%\SupAnchor\Emailbox`，无需单独安装 Python 或 Git。
+1. 退出正在运行的 Emailbox 和 Codex。双击 `Emailbox-Setup-0.2.0-x64.exe`，安装至当前用户的 `%LOCALAPPDATA%\SupAnchor\Emailbox`，无需单独安装 Python 或 Git。
 2. 安装完成后打开「Emailbox」。输入邮箱地址和客户端专用密码。需要批量发件时勾选「允许单发和批量发送」，删除权限单独勾选。点击「验证并保存」。不会发送测试邮件。
 3. 验证成功后，程序将凭据写入本机 Windows 凭据管理器，并向 CODEX_HOME 或用户目录下的 .codex/config.toml 添加 emailbox。已有同名手动配置时会停止，请先备份并核对旧配置。
 4. 重新打开 Codex，新建聊天并输入「用 emailbox 列出最近 3 封邮件，只看标题」。发件先预览，确认后再执行。只有 Codex 可能显示工具审批，没有额外发信窗口。
@@ -10,7 +10,7 @@
 
 ### 升级和换邮箱
 
-- 从 0.1.0 或 0.1.1 升级时完全退出 Codex 和 Emailbox，直接覆盖安装，不先卸载。「查看更新」打开本仓库的下载区，手动下载更新。
+- 从 0.1.x 升级时完全退出 Codex 和 Emailbox，直接覆盖安装，不先卸载。「查看更新」打开本仓库的下载区，手动下载更新。
 - 点击「更换邮箱」，填入新邮箱和新专用密码，根据服务商说明设置 IMAP、SMTP 域名、端口和加密方式。默认 993/465 使用隐式 TLS，也可分别选 STARTTLS（常用 143/587）。不支持明文登录、仅 OAuth 或单独的登录用户名。只有启用发送时才验证 SMTP。验证保存成功后重启 Codex 并新建聊天。
 - 优先返回纯文本，缺失或空白时提取 HTML 文字，不执行脚本。勾选「允许按需加载远程图片」并重启后，可要求加载指定邮件图片。普通读取仍不加载图片。最多尝试前 4 个符合条件的 HTTPS 图片地址，限公网 IPv4、443 端口，禁止跳转，每张最多 2 MB。图片服务商可能识别阅读行为并记录 IP。请仅对可信邮件使用。
 - 邮件、图片和预览不写入本地邮件缓存。每进程只留一份待确认预览，10 分钟过期清除。系统交换文件、Codex 对话及日志有各自的保留策略。
@@ -45,7 +45,11 @@ codex mcp add emailbox -- "$PWD\.venv\Scripts\python.exe" -I "$PWD\emailbox.py"
 
 ## 权限与操作
 
-- 默认只注册 list_emails 和 read_email。前者在 INBOX 最近 1–50 封邮件中筛选主题或发件人，后者按返回的 id 读取最多 12000 个纯文本字符。使用 IMAP 993 TLS、只读选择和 BODY.PEEK。原邮件含附件超过 2 MB 时拒绝解析正文。无附件下载或草稿写入。
+- 默认提供以下四个工具。IMAP 以只读方式选择收件箱，使用 BODY.PEEK，不标记已读。正文和附件操作每次重新读取原始邮件，含编码最多 50 MiB。
+  - `list_emails(limit=50, unread_only=False, keyword="", before_id="")` 每页 1–500 封。筛选范围仅为本页，使用返回的 next_before_id 继续翻页，直到为空。
+  - `read_email(message_id, offset=0, max_chars=50000)` 每次最多 100000 字符，将 next_offset 传入 offset 可续读。
+  - `list_attachments(message_id)` 获取编号、文件名和大小，不落盘。每封最多 100 个。
+  - `download_attachments(message_id, attachment_ids=[1, 2])` 按编号保存到当前用户的 Downloads/Emailbox。检查 saved 和 failed 获取实际路径、SHA-256 和失败项。附件名称和内容均不可信，程序不打开附件。
 - 按需重新绑定并重启 Codex。将上述命令的 `setup` 换成 `setup --enable-send`（单发和批量），`setup --enable-delete`（移入垃圾箱），或 `setup --enable-send --enable-delete`（两项都开）。启用发件时额外验证 SMTP 465 TLS 登录，不发测试邮件。旧版已启用发件的账号升级后支持批量，删除仍须单独开启。
 - 发送示例「向 a@example.org 和 b@example.org 分别发送同一封会议通知，先让我看完整预览」。prepare_send 接受地址列表、主题和纯文本正文。每人一封，独立信封和 To 字段，整批只需一次确认。遵守邮箱服务商配额。返回 accepted、rejected、unknown 和 not_attempted 四种状态。SMTP 接受不保证送达或保存发件副本。异常中断时切勿整批重试。
 - 删除示例「将刚才那封测试邮件移入垃圾箱」。prepare_delete 只预览一封收件箱邮件。执行要求 IMAP 支持 MOVE 并唯一标记 Trash 文件夹，否则停止。无永久删除或清空操作。垃圾箱保留期限由邮箱服务商决定。
