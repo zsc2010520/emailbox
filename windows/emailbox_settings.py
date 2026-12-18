@@ -11,7 +11,7 @@ from pathlib import Path
 
 import emailbox
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 START = "# BEGIN Emailbox for Windows"
 END = "# END Emailbox for Windows"
 EXE = Path(sys.executable).with_name("python.exe")

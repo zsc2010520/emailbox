@@ -2,8 +2,8 @@ Unicode true
 RequestExecutionLevel user
 !include "MUI2.nsh"
 !include "x64.nsh"
-Name "Emailbox 0.2.0"
-OutFile "Emailbox-Setup-0.2.0-x64.exe"
+Name "Emailbox 0.2.1"
+OutFile "Emailbox-Setup-0.2.1-x64.exe"
 InstallDir "$LOCALAPPDATA\SupAnchor\Emailbox"
 SetCompressor /SOLID lzma
 !define REGKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\SupAnchorEmailbox"
@@ -31,7 +31,7 @@ Section
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateShortcut "$SMPROGRAMS\Emailbox.lnk" "$INSTDIR\runtime\pythonw.exe" "-I -B -X utf8 -m emailbox_settings"
   WriteRegStr HKCU "${REGKEY}" "DisplayName" "Emailbox"
-  WriteRegStr HKCU "${REGKEY}" "DisplayVersion" "0.2.0"
+  WriteRegStr HKCU "${REGKEY}" "DisplayVersion" "0.2.1"
   WriteRegStr HKCU "${REGKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegDWORD HKCU "${REGKEY}" "NoModify" 1
   WriteRegDWORD HKCU "${REGKEY}" "NoRepair" 1

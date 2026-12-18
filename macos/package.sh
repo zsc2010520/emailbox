@@ -25,8 +25,8 @@ cat >"$C/Info.plist" <<'PLIST'
 <key>CFBundleExecutable</key><string>Emailbox</string>
 <key>CFBundleIconFile</key><string>Emailbox</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.2.0</string>
-<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleShortVersionString</key><string>0.2.1</string>
+<key>CFBundleVersion</key><string>4</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
 <key>NSHighResolutionCapable</key><true/>
@@ -43,7 +43,7 @@ codesign "${SIGN[@]}" "$APP"
 codesign --verify --deep --strict --verbose=2 "$APP"
 ln -s /Applications "$STAGE/Applications"
 cd "$D"
-FILE="Emailbox-0.2.0-macOS-arm64-$LABEL.dmg"
+FILE="Emailbox-0.2.1-macOS-arm64-$LABEL.dmg"
 hdiutil create -ov -fs HFS+ -format UDZO -volname "Emailbox" -srcfolder "$STAGE" "$FILE"
 if [[ "$ID" != - ]]; then
     codesign -s "$ID" --timestamp "$FILE"

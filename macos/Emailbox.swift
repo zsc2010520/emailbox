@@ -102,7 +102,12 @@ struct SettingsView: View {
             HStack(spacing: 14) {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 64, height: 64)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Emailbox").font(.title.bold())
+                    HStack(alignment: .firstTextBaseline) {
+                        Text("Emailbox").font(.title.bold())
+                        if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
+                            Text(version).font(.callout).foregroundStyle(.secondary)
+                        }
+                    }
                     Text("连接邮箱与 Codex").foregroundStyle(.secondary)
                 }
                 Spacer()
